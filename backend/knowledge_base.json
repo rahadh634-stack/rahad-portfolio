@@ -1,0 +1,93 @@
+{
+  "profile": {
+    "name": "MD Rahad Hasan",
+    "preferred_name": "Rahad",
+    "title": "Software Engineering Student & Aspiring ML Engineer",
+    "country": "Bangladesh",
+    "university": "Daffodil International University (DIU)",
+    "department": "Department of Software Engineering",
+    "degree": "Bachelor of Science in Software Engineering (Undergraduate)",
+    "summary": "Undergraduate Software Engineering student at Daffodil International University with a strong foundation in computer science, algorithms, and object-oriented systems. Actively developing practical full-stack projects, exploring backend engineering with Python & FastAPI, and experimenting with local Machine Learning models.",
+    "interests": [
+      "Software Engineering",
+      "Programming & Algorithms",
+      "Artificial Intelligence & Machine Learning",
+      "Backend & API Development",
+      "Problem Solving",
+      "Cybersecurity Fundamentals"
+    ],
+    "machine_learning_journey": "Rahad is intentionally building a deep software engineering foundation before specializing in Machine Learning. He actively works with Python, studies algorithms, experiments with running local open-source LLMs (including Llama 3.1 8B via Ollama), and plans advanced ML research in his senior year."
+  },
+  "technical_skills": {
+    "programming_languages": ["C", "C++", "Java", "Python", "JavaScript"],
+    "web_development": ["HTML5", "CSS3", "JavaScript"],
+    "desktop_gui": ["Python", "PyQt5"],
+    "databases": ["MySQL", "XAMPP", "Relational Database Design"],
+    "operating_systems": ["Linux (Ubuntu, Linux Mint)", "Windows"],
+    "tools_and_environments": [
+      "Git & GitHub",
+      "VS Code",
+      "GCC / G++",
+      "Code::Blocks",
+      "Docker",
+      "VirtualBox",
+      "Ollama (Local LLMs / Llama 3.1 8B)"
+    ]
+  },
+  "computer_science_foundations": [
+    "Data Structures & Algorithms (Linked Lists, Dynamic Programming, Complexity Analysis)",
+    "Object-Oriented Programming (OOP in Java & C++: Inheritance, Polymorphism, Abstraction, Encapsulation)",
+    "Database Management Systems (Normalization, Schema Design, ER Diagrams, SQL Queries)",
+    "Operating Systems & Architecture (Process Scheduling, CPU Scheduling, Memory Management, Cache Memory, Pipelining, IEEE 754)",
+    "Software Engineering (UML Use Case, Activity, State, and Block Diagrams)",
+    "Computer Networking Fundamentals & File Handling"
+  ],
+  "projects": [
+    {
+      "title": "RentVerse: Property Ecosystem & System Design",
+      "category": "Software Engineering & System Architecture",
+      "description": "Comprehensive software engineering system design for a multi-role property leasing platform. Authored detailed UML Use Case Diagrams, Activity Diagrams, State Diagrams, and Block Diagrams with relational database schema for landlords and tenants.",
+      "technologies": ["System Design", "UML Modeling", "Use Case / Activity Diagrams", "Database Schema"]
+    },
+    {
+      "title": "Student Help & Nearby Peer Platform",
+      "category": "Full-Stack Web Development",
+      "description": "A collaborative platform concept designed to connect university students with nearby peers for academic assistance and community collaboration, focusing on full-stack web architectures, REST APIs, and database integration.",
+      "technologies": ["Full-Stack", "JavaScript", "REST APIs", "MySQL", "HTML5 / CSS3"]
+    },
+    {
+      "title": "Java OOP Book Management System",
+      "category": "Object-Oriented Software",
+      "description": "An academic software system demonstrating core OOP principles in Java, structured file handling, catalog records management, and robust error handling.",
+      "technologies": ["Java", "OOP", "File Handling", "Data Encapsulation"]
+    },
+    {
+      "title": "Restaurant Order & Billing System",
+      "category": "Algorithms & Data Structures",
+      "description": "A practical C/C++ management system implementing custom linked lists to manage dynamic menu items, live customer billing, order tracking, sales records, and business expenses.",
+      "technologies": ["C / C++", "Linked Lists", "Data Structures", "Dynamic Memory"]
+    },
+    {
+      "title": "FIFA World Cup Fan Portal",
+      "category": "Frontend Web Application",
+      "description": "An interactive, responsive fan engagement web interface featuring dynamic schedules, ticket and team registration forms, and modern DOM manipulation.",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "DOM Manipulation", "Responsive UI"]
+    },
+    {
+      "title": "Python PyQt5 File & Password Manager",
+      "category": "Desktop GUI Application",
+      "description": "A desktop utility built using Python and PyQt5 featuring an intuitive graphical user interface, local file system exploration, and secure credential record organization.",
+      "technologies": ["Python", "PyQt5", "Desktop GUI", "File Management"]
+    }
+  ],
+  "hardware_and_environment": {
+    "device": "Lenovo IdeaPad 3 (AMD Ryzen 7 7730U, 16 GB RAM, 512 GB SSD, AMD Radeon Graphics)",
+    "os_setup": "Dual-boot Windows & Linux Mint / Ubuntu",
+    "local_ai": "Running and testing local language models like Llama 3.1 8B using Ollama"
+  },
+  "contact": {
+    "email": "rahadh634@gmail.com",
+    "github": "https://github.com/rahadh634-stack",
+    "portfolio_sections": ["Home", "About", "Education", "Skills", "Projects", "Contact"]
+  }
+}

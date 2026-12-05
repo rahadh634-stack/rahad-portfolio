@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Rahad Hasan | Software Engineering Portfolio</title>
+  <meta name="description" content="Personal portfolio of MD Rahad Hasan, a Software Engineering undergraduate at Daffodil International University specializing in Algorithms, AI, and Web Development." />
+  <meta name="keywords" content="Software Engineering, Daffodil International University, Machine Learning, Java, Python, Portfolio, MD Rahad Hasan" />
+  <meta name="author" content="MD Rahad Hasan" />
+  <meta name="theme-color" content="#6C63FF" />
+  <meta property="og:title" content="MD Rahad Hasan | Software Engineering Portfolio" />
+  <meta property="og:description" content="Personal portfolio of MD Rahad Hasan, a Software Engineering undergraduate at Daffodil International University." />
+  <meta property="og:type" content="website" />
+  
+  <!-- Google Fonts: Strictly 3 Font Families (Poppins, Inter, JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Devicon & FontAwesome for crisp technical icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip to main content (accessibility) -->
+  <a href="#home" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-bracket">&lt;</span>Rahad<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="abstract-shape shape-1"></div>
+      <div class="abstract-shape shape-2"></div>
+      
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="badge-pill">Welcome to my digital workspace</span>
+          <h1 class="hero-title">Hi, I'm <span class="highlight-primary">MD Rahad Hasan</span>.</h1>
+          <div class="typing-container">
+            <span class="static-text">I am a </span>
+            <span class="typed-text" id="typed-text"></span><span class="cursor">|</span>
+          </div>
+          <p class="hero-description">
+            Undergraduate Software Engineering student at Daffodil International University (DIU), Bangladesh. 
+            Passionate about core computer science foundations, algorithms, building practical software, 
+            and experimenting with Machine Learning and local LLMs.
+          </p>
+          
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Work <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <!-- Replace href with your actual hosted CV PDF path -->
+            <a href="#" id="download-cv-btn" class="btn btn-secondary">
+              <i class="fa-solid fa-file-arrow-down"></i> Download CV
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/rahadh634-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="mailto:rahadh634@gmail.com" aria-label="Send Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img src="assets/profile.jpg" alt="MD Rahad Hasan - Software Engineering Student" class="profile-img" />
+            </div>
+            <div class="floating-tag tag-1">
+              <i class="fa-solid fa-code"></i> Clean Architecture
+            </div>
+            <div class="floating-tag tag-2">
+              <i class="fa-solid fa-brain"></i> ML & Local LLMs
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section bg-secondary">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Who I Am</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text card reveal">
+            <p>
+              I am an undergraduate Software Engineering student at <strong>Daffodil International University (DIU)</strong> in Bangladesh, 
+              driven by a first-principles mindset to deeply understand how software, operating systems, and computer architectures function under the hood.
+            </p>
+            <p>
+              Rather than jumping directly to shallow frameworks, I believe in building rock-solid computer science foundations — from Data Structures 
+              and Object-Oriented Design to Operating Systems (CPU scheduling, memory management) and Relational Database normalization.
+            </p>
+            <p>
+              Along with core university coursework, I actively explore backend engineering with Python &amp; FastAPI, work across dual-boot Linux environments (Ubuntu &amp; Linux Mint), 
+              and experiment with local open-source Machine Learning models (such as Llama 3.1 8B via Ollama).
+            </p>
+            <div class="code-snippet">
+              <code><span class="code-keyword">const</span> engineer = { name: <span class="code-string">"MD Rahad Hasan"</span>, university: <span class="code-string">"DIU, Bangladesh"</span>, focus: [<span class="code-string">"SWE"</span>, <span class="code-string">"DSA"</span>, <span class="code-string">"AI/ML"</span>, <span class="code-string">"Linux"</span>] };</code>
+            </div>
+          </div>
+
+          <div class="interests-grid reveal">
+            <div class="interest-card card">
+              <div class="icon-box accent-purple"><i class="fa-solid fa-laptop-code"></i></div>
+              <h3>Software Engineering</h3>
+              <p>Designing structured systems using OOP, UML diagrams (use case, activity, state), and modular architecture.</p>
+            </div>
+
+            <div class="interest-card card">
+              <div class="icon-box accent-coral"><i class="fa-solid fa-robot"></i></div>
+              <h3>AI &amp; Machine Learning</h3>
+              <p>Experimenting with local open-source LLMs (Llama 3.1 8B via Ollama), Python data tools, and statistical algorithms.</p>
+            </div>
+
+            <div class="interest-card card">
+              <div class="icon-box accent-teal"><i class="fa-solid fa-microchip"></i></div>
+              <h3>CS Foundations &amp; DSA</h3>
+              <p>Practicing linked lists, algorithm complexity, CPU scheduling, cache memory, and low-level computer architecture.</p>
+            </div>
+
+            <div class="interest-card card">
+              <div class="icon-box accent-purple"><i class="fa-brands fa-linux"></i></div>
+              <h3>Linux &amp; Systems</h3>
+              <p>Working in Linux Mint / Ubuntu, GCC/G++ compilation, Docker containers, and clean command-line workflows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Academic Background</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-item card">
+            <div class="timeline-badge">Undergraduate</div>
+            <div class="timeline-content">
+              <h3>B.Sc. in Software Engineering</h3>
+              <h4><i class="fa-solid fa-building-columns"></i> Daffodil International University</h4>
+              <p class="timeline-dept">Department of Software Engineering &bull; Dhaka, Bangladesh</p>
+              <p class="timeline-desc">
+                Building rigorous computer science and software development foundations. Core coursework and practical labs include:
+              </p>
+              <div class="education-highlights">
+                <span class="edu-pill">Data Structures &amp; Algorithms</span>
+                <span class="edu-pill">Object-Oriented Programming (Java / C++)</span>
+                <span class="edu-pill">Database Management Systems (MySQL)</span>
+                <span class="edu-pill">Operating Systems &amp; CPU Scheduling</span>
+                <span class="edu-pill">Computer Architecture &amp; Cache Design</span>
+                <span class="edu-pill">Software Engineering &amp; UML Design</span>
+                <span class="edu-pill">Web &amp; Desktop Programming</span>
+                <span class="edu-pill">Discrete Mathematics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="section bg-secondary">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Tech Stack</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-wrapper">
+          <!-- Programming Languages -->
+          <div class="skill-category card reveal">
+            <h3 class="category-title"><span class="dot dot-purple"></span> Programming Languages</h3>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <i class="devicon-c-plain colored"></i>
+                <span>C</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-cplusplus-plain colored"></i>
+                <span>C++</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-java-plain colored"></i>
+                <span>Java</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-python-plain colored"></i>
+                <span>Python</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-javascript-plain colored"></i>
+                <span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web & Desktop GUI -->
+          <div class="skill-category card reveal">
+            <h3 class="category-title"><span class="dot dot-coral"></span> Web &amp; Desktop GUI</h3>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <i class="devicon-html5-plain colored"></i>
+                <span>HTML5</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-css3-plain colored"></i>
+                <span>CSS3</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-javascript-plain colored"></i>
+                <span>JavaScript</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-python-plain colored"></i>
+                <span>PyQt5 (GUI)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Databases & Systems -->
+          <div class="skill-category card reveal">
+            <h3 class="category-title"><span class="dot dot-teal"></span> Databases &amp; Systems</h3>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <i class="devicon-mysql-plain colored"></i>
+                <span>MySQL</span>
+              </div>
+              <div class="skill-item">
+                <i class="fa-solid fa-server" style="color: var(--accent-secondary);"></i>
+                <span>XAMPP</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-linux-plain"></i>
+                <span>Linux (Ubuntu/Mint)</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-windows8-original colored"></i>
+                <span>Windows</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Developer Tools & AI -->
+          <div class="skill-category card reveal">
+            <h3 class="category-title"><span class="dot dot-purple"></span> Tools &amp; AI Environments</h3>
+            <div class="skills-grid">
+              <div class="skill-item">
+                <i class="devicon-git-plain colored"></i>
+                <span>Git</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-github-original"></i>
+                <span>GitHub</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-vscode-plain colored"></i>
+                <span>VS Code</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-gcc-plain colored"></i>
+                <span>GCC / G++</span>
+              </div>
+              <div class="skill-item">
+                <i class="devicon-docker-plain colored"></i>
+                <span>Docker</span>
+              </div>
+              <div class="skill-item">
+                <i class="fa-solid fa-brain" style="color: var(--accent-primary);"></i>
+                <span>Ollama (Llama 3.1)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Featured Work</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: RentVerse -->
+          <article class="project-card card reveal">
+            <div class="project-thumb thumb-purple">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="project-body">
+              <h3>RentVerse: System Architecture</h3>
+              <p>
+                Comprehensive software engineering system design for a multi-role property leasing platform. Authored detailed UML Use Case Diagrams, Activity Diagrams, State Diagrams, and Block Diagrams with relational database schema.
+              </p>
+              <div class="project-tags">
+                <span>System Design</span>
+                <span>UML Diagrams</span>
+                <span>Relational DB</span>
+                <span>SWE</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/rahadh634-stack/rentverse" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="RentVerse: System Architecture">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Student Help Platform -->
+          <article class="project-card card reveal">
+            <div class="project-thumb thumb-coral">
+              <i class="fa-solid fa-users-rays"></i>
+            </div>
+            <div class="project-body">
+              <h3>Student Help &amp; Peer Platform</h3>
+              <p>
+                A collaborative web platform concept designed to connect university students with nearby peers for academic assistance and community help, focusing on full-stack architecture, REST APIs, and database integration.
+              </p>
+              <div class="project-tags">
+                <span>Full-Stack</span>
+                <span>JavaScript</span>
+                <span>REST APIs</span>
+                <span>MySQL</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/rahadh634-stack/student-help-platform" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Student Help &amp; Peer Platform">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Java Book Management System -->
+          <article class="project-card card reveal">
+            <div class="project-thumb thumb-teal">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div class="project-body">
+              <h3>Java OOP Book Management</h3>
+              <p>
+                An academic software application demonstrating core Object-Oriented Programming (OOP) in Java, structured file handling, catalog records management, and clean data encapsulation.
+              </p>
+              <div class="project-tags">
+                <span>Java</span>
+                <span>OOP</span>
+                <span>File Handling</span>
+                <span>Encapsulation</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/rahadh634-stack/java-book-management" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Java OOP Book Management">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Restaurant Order and Billing System -->
+          <article class="project-card card reveal">
+            <div class="project-thumb thumb-purple">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="project-body">
+              <h3>Restaurant Order &amp; Billing System</h3>
+              <p>
+                A practical C/C++ management system implementing custom linked lists to manage dynamic menu items, live customer billing, order tracking, sales records, and business expenses.
+              </p>
+              <div class="project-tags">
+                <span>C / C++</span>
+                <span>Linked Lists</span>
+                <span>Data Structures</span>
+                <span>Dynamic Memory</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/rahadh634-stack/restaurant-billing-system" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Restaurant Order &amp; Billing System">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: FIFA World Cup Fan Portal -->
+          <article class="project-card card reveal">
+            <div class="project-thumb thumb-coral">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="project-body">
+              <h3>FIFA World Cup Fan Portal</h3>
+              <p>
+                An interactive, responsive fan engagement web interface featuring match schedules, team registrations, interactive form validation, and dynamic DOM manipulation.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>DOM Events</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/rahadh634-stack/fifa-fan-portal" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="FIFA World Cup Fan Portal">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: Python PyQt5 File & Password Manager -->
+          <article class="project-card card reveal">
+            <div class="project-thumb thumb-teal">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="project-body">
+              <h3>Python PyQt5 File &amp; Vault</h3>
+              <p>
+                A desktop graphical utility built using Python and PyQt5 featuring an intuitive graphical user interface, local file system exploration, and secure credential record organization.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>PyQt5</span>
+                <span>Desktop GUI</span>
+                <span>File Systems</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/rahadh634-stack/pyqt5-file-manager" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Python PyQt5 File &amp; Vault">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-secondary">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Get In Touch</span>
+          <h2 class="section-title">Contact Me</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info card reveal">
+            <h3>Let's Connect</h3>
+            <p>
+              Feel free to reach out for software engineering collaborations, project discussions, 
+              or internship opportunities.
+            </p>
+            
+            <div class="contact-methods">
+              <div class="contact-method-item">
+                <div class="icon-box accent-purple"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <h4>Email</h4>
+                  <a href="mailto:rahadh634@gmail.com">rahadh634@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-method-item">
+                <div class="icon-box accent-teal"><i class="fa-brands fa-github"></i></div>
+                <div>
+                  <h4>GitHub</h4>
+                  <a href="https://github.com/rahadh634-stack" target="_blank" rel="noopener noreferrer">github.com/rahadh634-stack</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form card reveal" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+              <small class="error-msg" id="name-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+              <small class="error-msg" id="email-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Project Collaboration" required />
+              <small class="error-msg" id="subject-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+              <small class="error-msg" id="message-error"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="contact-submit-btn">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <div class="form-status" id="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="current-year"></span> MD Rahad Hasan. Built with clean HTML, CSS, JavaScript & AI.</p>
+      <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- AI Chatbot Widget -->
+  <div class="chatbot-wrapper">
+    <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open AI Portfolio Assistant">
+      <i class="fa-solid fa-sparkles"></i>
+      <span class="toggle-label">Ask AI</span>
+    </button>
+
+    <div class="chatbot-window" id="chatbot-window" aria-hidden="true">
+      <div class="chatbot-header">
+        <div class="chatbot-title-group">
+          <div class="ai-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h4>Portfolio AI Assistant</h4>
+            <span class="ai-status"><span class="status-dot"></span> Online</span>
+          </div>
+        </div>
+        <div class="chatbot-actions">
+          <button id="reset-chat-btn" title="Reset Conversation" aria-label="Reset Conversation">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <button id="close-chat-btn" title="Close Chat" aria-label="Close Chat">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="chatbot-messages" id="chatbot-messages">
+        <div class="message ai-message">
+          <div class="message-bubble">
+            Hi! I'm MD Rahad Hasan's AI portfolio assistant. Ask me anything about his education at DIU, technical skills, machine learning interests, or software projects!
+          </div>
+        </div>
+        <div class="suggested-prompts" id="suggested-prompts">
+          <button type="button" class="prompt-chip">What languages does he know?</button>
+          <button type="button" class="prompt-chip">Tell me about his projects</button>
+          <button type="button" class="prompt-chip">What is his education at DIU?</button>
+          <button type="button" class="prompt-chip">Tell me about his AI &amp; ML interest</button>
+          <button type="button" class="prompt-chip">What OS and tools does he use?</button>
+          <button type="button" class="prompt-chip">How can I contact him?</button>
+        </div>
+      </div>
+
+      <form class="chatbot-input-area" id="chatbot-form">
+        <input 
+          type="text" 
+          id="chatbot-input" 
+          placeholder="Ask about skills, projects, education..." 
+          autocomplete="off" 
+          required 
+        />
+        <button type="submit" id="chatbot-send" aria-label="Send Message">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

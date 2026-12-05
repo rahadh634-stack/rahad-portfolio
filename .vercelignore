@@ -1,0 +1,10 @@
+backend/venv/
+backend/.env
+venv/
+.env
+__pycache__/
+*.pyc
+portfolio-deploy.zip
+deployment_payload.json
+profile_b64.txt
+node.zip
