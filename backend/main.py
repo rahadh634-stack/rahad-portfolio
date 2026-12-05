@@ -81,7 +81,7 @@ def health_check():
     return {
         "status": "ok",
         "api_key_configured": api_key_configured,
-        "model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        "model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     }
 
 
@@ -118,7 +118,7 @@ async def chat_endpoint(payload: ChatRequest):
             )
         )
 
-        model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
         response = client.models.generate_content(
             model=model_name,
             contents=contents,
