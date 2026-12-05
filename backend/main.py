@@ -11,18 +11,19 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
-# Load environment variables from .env
-load_dotenv()
+# Load local .env if present without overriding platform environment variables (e.g. Vercel)
+load_dotenv(override=False)
 
-app = FastAPI(title="MD Rahad Hasan Portfolio AI Backend", version="1.0.0")
+app = FastAPI(title="MD Rahad Hasan Portfolio AI Backend", version="1.1.0")
 
 # Configure CORS for frontend access
-allowed_origins = os.getenv("ALLOWED_ORIGINS", "*").split(",")
+raw_origins = os.environ.get("ALLOWED_ORIGINS", "*")
+allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[origin.strip() for origin in allowed_origins],
-    allow_credentials=True,
-    allow_methods=["POST", "GET"],
+    allow_origins=allowed_origins,
+    allow_credentials="*" not in allowed_origins,
+    allow_methods=["POST", "GET", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -75,24 +76,24 @@ PORTFOLIO KNOWLEDGE BASE:
 
 @app.get("/api/health")
 def health_check():
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     api_key_configured = bool(api_key) and api_key != "your_gemini_api_key_here"
     return {
         "status": "ok",
         "api_key_configured": api_key_configured,
-        "model": os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
+        "model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
     }
 
 
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat_endpoint(payload: ChatRequest):
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
     # Explicit setup message if API key is missing
     if not api_key or api_key == "your_gemini_api_key_here":
         raise HTTPException(
             status_code=503,
-            detail="AI Chatbot Setup Required: GEMINI_API_KEY is not configured on the backend server. Please add your API key to backend/.env and restart the server."
+            detail="AI Chatbot is temporarily unavailable: GEMINI_API_KEY is not configured on the server."
         )
 
     try:
@@ -117,7 +118,7 @@ async def chat_endpoint(payload: ChatRequest):
             )
         )
 
-        model_name = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
+        model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
         response = client.models.generate_content(
             model=model_name,
             contents=contents,

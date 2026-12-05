@@ -7,6 +7,27 @@
     "university": "Daffodil International University (DIU)",
     "department": "Department of Software Engineering",
     "degree": "Bachelor of Science in Software Engineering (Undergraduate)",
+    "education": [
+      {
+        "level": "Undergraduate",
+        "degree": "B.Sc. in Software Engineering",
+        "institution": "Daffodil International University (DIU)",
+        "location": "Dhaka, Bangladesh",
+        "department": "Department of Software Engineering"
+      },
+      {
+        "level": "Higher Secondary",
+        "degree": "HSC (Higher Secondary Certificate)",
+        "institution": "BN School & College, Khulna",
+        "year": "2023"
+      },
+      {
+        "level": "Secondary",
+        "degree": "SSC (Secondary School Certificate)",
+        "institution": "BN School & College, Khulna",
+        "year": "2021"
+      }
+    ],
     "summary": "Undergraduate Software Engineering student at Daffodil International University with a strong foundation in computer science, algorithms, and object-oriented systems. Actively developing practical full-stack projects, exploring backend engineering with Python & FastAPI, and experimenting with local Machine Learning models.",
     "interests": [
       "Software Engineering",

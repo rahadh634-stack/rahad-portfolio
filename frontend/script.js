@@ -7,22 +7,82 @@ const CONFIG = {
     ? "http://localhost:8000"
     : "",
   TYPING_ROLES: [
-    "Software Engineering Student",
-    "Aspiring Machine Learning Engineer",
-    "C++ & Python Programmer",
-    "Problem Solver & Linux Enthusiast"
+    "a Software Engineering Student",
+    "an Aspiring Machine Learning Engineer",
+    "a C++ & Python Programmer",
+    "a Problem Solver & Linux Enthusiast"
   ]
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initTypingAnimation();
   initNavigation();
   initScrollReveal();
+  initProjectFilters();
+  initCardTilt();
   initContactForm();
   initChatbot();
-  initProjectDemoButtons();
+  initComingSoonModal();
   document.getElementById("current-year").textContent = new Date().getFullYear();
 });
+
+/* ==========================================================================
+   0. Dark / Light Theme Toggle
+   ========================================================================== */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const themeIcon = document.getElementById("theme-icon");
+  if (!toggleBtn || !themeIcon) return;
+
+  const THEME_KEY = "portfolio-theme";
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeIcon.className = "fa-solid fa-sun";
+      toggleBtn.setAttribute("aria-label", "Switch to light mode");
+      toggleBtn.setAttribute("aria-pressed", "true");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      themeIcon.className = "fa-solid fa-moon";
+      toggleBtn.setAttribute("aria-label", "Switch to dark mode");
+      toggleBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function getPreferredTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  applyTheme(getPreferredTheme());
+
+  toggleBtn.addEventListener("click", () => {
+    const currentIsDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const nextTheme = currentIsDark ? "light" : "dark";
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch (e) {}
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      try {
+        if (!localStorage.getItem(THEME_KEY)) {
+          applyTheme(e.matches ? "dark" : "light");
+        }
+      } catch (err) {}
+    });
+  }
+}
 
 /* ==========================================================================
    1. Typing Animation in Hero Section
@@ -149,7 +209,10 @@ function initNavigation() {
     cvBtn.addEventListener("click", (e) => {
       if (cvBtn.getAttribute("href") === "#") {
         e.preventDefault();
-        showToast("CV placeholder: Replace the href with your actual resume PDF link in index.html.");
+        openComingSoonModal(
+          "CV / Resume",
+          "My updated CV will be available for download soon. Feel free to reach out directly via email at rahadh634@gmail.com."
+        );
       }
     });
   }
@@ -162,7 +225,6 @@ function initScrollReveal() {
   const revealElements = document.querySelectorAll(".reveal");
 
   if (!("IntersectionObserver" in window)) {
-    // Fallback: show all elements immediately
     revealElements.forEach((el) => el.classList.add("visible"));
     return;
   }
@@ -176,14 +238,14 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.02, rootMargin: "0px 0px -15px 0px" }
   );
 
-  revealElements.forEach((el, index) => {
-    // Add stagger delay for grid children
+  revealElements.forEach((el) => {
     const parent = el.parentElement;
     if (parent && (
       parent.classList.contains("interests-grid") ||
+      parent.classList.contains("timeline") ||
       parent.classList.contains("skills-wrapper") ||
       parent.classList.contains("projects-grid")
     )) {
@@ -191,7 +253,63 @@ function initScrollReveal() {
       const childIndex = siblings.indexOf(el);
       el.style.setProperty("--reveal-delay", childIndex);
     }
-    observer.observe(el);
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add("visible");
+    } else {
+      observer.observe(el);
+    }
+  });
+}
+
+/* ==========================================================================
+   3b. Interactive Project Category Filters & Subtle Card Tilt
+   ========================================================================== */
+function initProjectFilters() {
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+  if (!filterBtns.length || !projectCards.length) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+
+      filterBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      projectCards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+        if (filter === "all" || category === filter) {
+          card.classList.remove("hidden-card");
+          card.classList.add("visible");
+        } else {
+          card.classList.add("hidden-card");
+        }
+      });
+    });
+  });
+}
+
+function initCardTilt() {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+
+  const cards = document.querySelectorAll(".project-card, .interest-card, .timeline-item");
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
   });
 }
 
@@ -272,17 +390,52 @@ function initContactForm() {
 }
 
 /* ==========================================================================
-   5. Project Demo Button Placeholders
+   5. Coming Soon Modal (Projects & CV Placeholders)
    ========================================================================== */
-function initProjectDemoButtons() {
+function openComingSoonModal(title, description) {
+  const modal = document.getElementById("coming-soon-modal");
+  const titleEl = document.getElementById("modal-title");
+  const descEl = document.getElementById("modal-description");
+  if (!modal || !titleEl || !descEl) return;
+
+  titleEl.textContent = title;
+  descEl.textContent = description;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeComingSoonModal() {
+  const modal = document.getElementById("coming-soon-modal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function initComingSoonModal() {
+  const modal = document.getElementById("coming-soon-modal");
+  const closeBtn = document.getElementById("modal-close-btn");
+  const okBtn = document.getElementById("modal-ok-btn");
+
   document.querySelectorAll(".project-demo-btn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
-      if (btn.getAttribute("href") === "#") {
-        e.preventDefault();
-        const projectName = btn.getAttribute("data-project") || "this project";
-        showToast(`Live demo not yet available for "${projectName}". Replace the href with the actual demo URL.`);
-      }
+      e.preventDefault();
+      const projectName = btn.getAttribute("data-project") || "Project Preview";
+      const summary = btn.getAttribute("data-summary") || "A live preview for this project is coming soon.";
+      openComingSoonModal(projectName, summary);
     });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeComingSoonModal);
+  if (okBtn) okBtn.addEventListener("click", closeComingSoonModal);
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeComingSoonModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+      closeComingSoonModal();
+    }
   });
 }
 

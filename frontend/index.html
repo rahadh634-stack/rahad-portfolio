@@ -22,6 +22,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   
   <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <!-- Skip to main content (accessibility) -->
@@ -43,9 +54,14 @@
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -60,7 +76,7 @@
           <span class="badge-pill">Welcome to my digital workspace</span>
           <h1 class="hero-title">Hi, I'm <span class="highlight-primary">MD Rahad Hasan</span>.</h1>
           <div class="typing-container">
-            <span class="static-text">I am a </span>
+            <span class="static-text">I am </span>
             <span class="typed-text" id="typed-text"></span><span class="cursor">|</span>
           </div>
           <p class="hero-description">
@@ -169,9 +185,45 @@
           <h2 class="section-title">Education</h2>
         </div>
 
-        <div class="timeline reveal">
-          <div class="timeline-item card">
-            <div class="timeline-badge">Undergraduate</div>
+        <div class="timeline">
+          <div class="timeline-item card reveal step-ssc">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <span class="timeline-badge badge-coral">2021 &bull; Secondary</span>
+              <span class="timeline-step">Step 01 <i class="fa-solid fa-arrow-down"></i></span>
+            </div>
+            <div class="timeline-content">
+              <h3>SSC (Secondary School Certificate)</h3>
+              <h4><i class="fa-solid fa-graduation-cap"></i> BN School &amp; College, Khulna</h4>
+              <p class="timeline-dept">Khulna, Bangladesh</p>
+              <p class="timeline-desc">
+                Completed secondary schooling, building early curiosity in computers, logic, and structured problem solving.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item card reveal step-hsc">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <span class="timeline-badge badge-teal">2023 &bull; Higher Secondary</span>
+              <span class="timeline-step">Step 02 <i class="fa-solid fa-arrow-down"></i></span>
+            </div>
+            <div class="timeline-content">
+              <h3>HSC (Higher Secondary Certificate)</h3>
+              <h4><i class="fa-solid fa-school"></i> BN School &amp; College, Khulna</h4>
+              <p class="timeline-dept">Khulna, Bangladesh</p>
+              <p class="timeline-desc">
+                Completed higher secondary education with a strong focus on analytical problem-solving, mathematics, and core science fundamentals.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item card reveal step-bsc">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <span class="timeline-badge">Undergraduate</span>
+              <span class="timeline-step">Step 03 &bull; Present</span>
+            </div>
             <div class="timeline-content">
               <h3>B.Sc. in Software Engineering</h3>
               <h4><i class="fa-solid fa-building-columns"></i> Daffodil International University</h4>
@@ -208,23 +260,23 @@
           <div class="skill-category card reveal">
             <h3 class="category-title"><span class="dot dot-purple"></span> Programming Languages</h3>
             <div class="skills-grid">
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Core systems programming, pointers, and memory management">
                 <i class="devicon-c-plain colored"></i>
                 <span>C</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Data structures, linked lists, algorithms, and OOP">
                 <i class="devicon-cplusplus-plain colored"></i>
                 <span>C++</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Object-Oriented Programming, file handling, and desktop apps">
                 <i class="devicon-java-plain colored"></i>
                 <span>Java</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="FastAPI backends, PyQt5 GUIs, scripting, and ML workflows">
                 <i class="devicon-python-plain colored"></i>
                 <span>Python</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Interactive DOM logic, async APIs, and frontend engineering">
                 <i class="devicon-javascript-plain colored"></i>
                 <span>JavaScript</span>
               </div>
@@ -235,19 +287,19 @@
           <div class="skill-category card reveal">
             <h3 class="category-title"><span class="dot dot-coral"></span> Web &amp; Desktop GUI</h3>
             <div class="skills-grid">
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Semantic, accessible markup and SEO-friendly structure">
                 <i class="devicon-html5-plain colored"></i>
                 <span>HTML5</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Responsive Grid/Flexbox layouts, animations, and theming">
                 <i class="devicon-css3-plain colored"></i>
                 <span>CSS3</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="ES6+, Fetch API, event delegation, and client-side state">
                 <i class="devicon-javascript-plain colored"></i>
                 <span>JavaScript</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Cross-platform desktop graphical utilities and file vaults">
                 <i class="devicon-python-plain colored"></i>
                 <span>PyQt5 (GUI)</span>
               </div>
@@ -258,19 +310,19 @@
           <div class="skill-category card reveal">
             <h3 class="category-title"><span class="dot dot-teal"></span> Databases &amp; Systems</h3>
             <div class="skills-grid">
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Relational schema design, normalization, and SQL queries">
                 <i class="devicon-mysql-plain colored"></i>
                 <span>MySQL</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Local database & Apache/PHP stack testing environment">
                 <i class="fa-solid fa-server" style="color: var(--accent-secondary);"></i>
                 <span>XAMPP</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Dual-boot daily driver, bash scripting, and CLI tooling">
                 <i class="devicon-linux-plain"></i>
                 <span>Linux (Ubuntu/Mint)</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Cross-platform development and testing environment">
                 <i class="devicon-windows8-original colored"></i>
                 <span>Windows</span>
               </div>
@@ -281,27 +333,27 @@
           <div class="skill-category card reveal">
             <h3 class="category-title"><span class="dot dot-purple"></span> Tools &amp; AI Environments</h3>
             <div class="skills-grid">
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Version control, branching, and collaborative workflows">
                 <i class="devicon-git-plain colored"></i>
                 <span>Git</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Open-source hosting, repositories, and project tracking">
                 <i class="devicon-github-original"></i>
                 <span>GitHub</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Primary IDE for Python, C++, Java, and Web development">
                 <i class="devicon-vscode-plain colored"></i>
                 <span>VS Code</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Native C and C++ compilation and debugging on Linux">
                 <i class="devicon-gcc-plain colored"></i>
                 <span>GCC / G++</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Containerized environments and reproducible builds">
                 <i class="devicon-docker-plain colored"></i>
                 <span>Docker</span>
               </div>
-              <div class="skill-item">
+              <div class="skill-item" tabindex="0" data-detail="Running and testing local open-source LLMs like Llama 3.1 8B">
                 <i class="fa-solid fa-brain" style="color: var(--accent-primary);"></i>
                 <span>Ollama (Llama 3.1)</span>
               </div>
@@ -319,9 +371,16 @@
           <h2 class="section-title">Projects</h2>
         </div>
 
+        <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Full-Stack</button>
+          <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems &amp; Design</button>
+          <button type="button" class="filter-btn" data-filter="oop" role="tab" aria-selected="false">OOP &amp; Desktop</button>
+        </div>
+
         <div class="projects-grid">
           <!-- Project 1: RentVerse -->
-          <article class="project-card card reveal">
+          <article class="project-card card reveal" data-category="systems">
             <div class="project-thumb thumb-purple">
               <i class="fa-solid fa-sitemap"></i>
             </div>
@@ -337,18 +396,16 @@
                 <span>SWE</span>
               </div>
               <div class="project-links">
-                <a href="https://github.com/rahadh634-stack/rentverse" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="RentVerse: System Architecture">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
+                <span class="status-badge"><i class="fa-solid fa-diagram-project"></i> Architecture Case Study</span>
+                <button type="button" class="btn btn-sm btn-coming-soon project-demo-btn" data-project="RentVerse: System Architecture" data-summary="UML diagrams, system architecture documentation, and live preview are being prepared for public release.">
+                  <i class="fa-regular fa-clock"></i> Coming Soon
+                </button>
               </div>
             </div>
           </article>
 
           <!-- Project 2: Student Help Platform -->
-          <article class="project-card card reveal">
+          <article class="project-card card reveal" data-category="web">
             <div class="project-thumb thumb-coral">
               <i class="fa-solid fa-users-rays"></i>
             </div>
@@ -367,15 +424,15 @@
                 <a href="https://github.com/rahadh634-stack/student-help-platform" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
                   <i class="fa-brands fa-github"></i> GitHub
                 </a>
-                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Student Help &amp; Peer Platform">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
+                <button type="button" class="btn btn-sm btn-coming-soon project-demo-btn" data-project="Student Help &amp; Peer Platform" data-summary="The hosted interactive demo for Student Help &amp; Peer Platform is coming soon. Source code is available on GitHub.">
+                  <i class="fa-regular fa-clock"></i> Coming Soon
+                </button>
               </div>
             </div>
           </article>
 
           <!-- Project 3: Java Book Management System -->
-          <article class="project-card card reveal">
+          <article class="project-card card reveal" data-category="oop">
             <div class="project-thumb thumb-teal">
               <i class="fa-solid fa-book-bookmark"></i>
             </div>
@@ -394,15 +451,15 @@
                 <a href="https://github.com/rahadh634-stack/java-book-management" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
                   <i class="fa-brands fa-github"></i> GitHub
                 </a>
-                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Java OOP Book Management">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
+                <button type="button" class="btn btn-sm btn-coming-soon project-demo-btn" data-project="Java OOP Book Management" data-summary="This is a console/desktop Java OOP application. You can explore the full source code and build instructions on GitHub.">
+                  <i class="fa-regular fa-clock"></i> Coming Soon
+                </button>
               </div>
             </div>
           </article>
 
           <!-- Project 4: Restaurant Order and Billing System -->
-          <article class="project-card card reveal">
+          <article class="project-card card reveal" data-category="systems">
             <div class="project-thumb thumb-purple">
               <i class="fa-solid fa-receipt"></i>
             </div>
@@ -421,15 +478,15 @@
                 <a href="https://github.com/rahadh634-stack/restaurant-billing-system" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
                   <i class="fa-brands fa-github"></i> GitHub
                 </a>
-                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Restaurant Order &amp; Billing System">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
+                <button type="button" class="btn btn-sm btn-coming-soon project-demo-btn" data-project="Restaurant Order &amp; Billing System" data-summary="This C/C++ CLI system runs locally via GCC/G++. Check out the GitHub repository for source code and sample outputs.">
+                  <i class="fa-regular fa-clock"></i> Coming Soon
+                </button>
               </div>
             </div>
           </article>
 
           <!-- Project 5: FIFA World Cup Fan Portal -->
-          <article class="project-card card reveal">
+          <article class="project-card card reveal" data-category="web">
             <div class="project-thumb thumb-coral">
               <i class="fa-solid fa-trophy"></i>
             </div>
@@ -448,15 +505,15 @@
                 <a href="https://github.com/rahadh634-stack/fifa-fan-portal" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
                   <i class="fa-brands fa-github"></i> GitHub
                 </a>
-                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="FIFA World Cup Fan Portal">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
+                <button type="button" class="btn btn-sm btn-coming-soon project-demo-btn" data-project="FIFA World Cup Fan Portal" data-summary="A live static preview of the FIFA World Cup Fan Portal is coming soon. Meanwhile, you can view the code on GitHub.">
+                  <i class="fa-regular fa-clock"></i> Coming Soon
+                </button>
               </div>
             </div>
           </article>
 
           <!-- Project 6: Python PyQt5 File & Password Manager -->
-          <article class="project-card card reveal">
+          <article class="project-card card reveal" data-category="oop">
             <div class="project-thumb thumb-teal">
               <i class="fa-solid fa-lock"></i>
             </div>
@@ -475,9 +532,9 @@
                 <a href="https://github.com/rahadh634-stack/pyqt5-file-manager" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
                   <i class="fa-brands fa-github"></i> GitHub
                 </a>
-                <a href="#" class="btn btn-sm btn-primary project-demo-btn" data-project="Python PyQt5 File &amp; Vault">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
+                <button type="button" class="btn btn-sm btn-coming-soon project-demo-btn" data-project="Python PyQt5 File &amp; Vault" data-summary="This desktop utility is built with Python &amp; PyQt5. Screenshots and release binaries are coming soon on GitHub.">
+                  <i class="fa-regular fa-clock"></i> Coming Soon
+                </button>
               </div>
             </div>
           </article>
@@ -621,6 +678,22 @@
           <i class="fa-solid fa-paper-plane"></i>
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- Coming Soon Modal -->
+  <div class="modal-backdrop" id="coming-soon-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-icon">
+        <i class="fa-regular fa-clock"></i>
+      </div>
+      <span class="modal-badge">Coming Soon</span>
+      <h3 id="modal-title">Preview In Progress</h3>
+      <p id="modal-description">This preview is currently being prepared.</p>
+      <button type="button" class="btn btn-primary" id="modal-ok-btn">Got it</button>
     </div>
   </div>
 
